@@ -189,7 +189,7 @@
 .footer__col a:hover { color: var(--white); }
 /* Icon lines (phone, email, address): icon on the left, text beside it */
 .site-footer { --footer-icon: 18px; --footer-icon-gap: 12px; }
-.footer__line { display: flex; gap: var(--footer-icon-gap); align-items: flex-start; }
+.footer__line { display: flex; gap: var(--footer-icon-gap); align-items: flex-start; font-variant-numeric: tabular-nums; }   /* equal-width digits: phone numbers line up */
 .footer__line .icon { width: var(--footer-icon); height: var(--footer-icon); color: var(--orange); margin-top: 3px; }
 /* Company description is justified (hyphens avoid big gaps between words).
    Addresses use deliberate line breaks instead, so they read as even blocks. */
