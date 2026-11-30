@@ -97,6 +97,11 @@
   });
   video.addEventListener('ended', function () { stopVideo(); restartTimer(); });
 
+  /* ---- fade the strip edges only when there are more thumbnails than fit ---- */
+  function markOverflow() { strip.classList.toggle('is-scrollable', strip.scrollWidth > strip.clientWidth + 2); }
+  markOverflow();
+  window.addEventListener('resize', markOverflow);
+
   /* ---- controls ---- */
   allThumbs.forEach(function (b) { b.addEventListener('click', function () { show(thumbs.indexOf(b)); }); });
 
@@ -111,6 +116,7 @@
       collectThumbs();
       current = thumbs.indexOf(active);
       count.innerHTML = pad(current + 1) + ' <em>/ ' + pad(thumbs.length) + '</em>';
+      markOverflow();
     }).catch(function () {});
   });
   gallery.querySelector('[data-gallery="prev"]').addEventListener('click', function () { show(current - 1); });
