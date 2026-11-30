@@ -54,6 +54,7 @@
   background: var(--blue);
 }
 .nav__cta { display: none; }            /* only shown inside the mobile menu */
+.nav__expand { display: none; }         /* fold-out arrow, mobile menu only */
 
 
 /* ---------------------------------------------------------------------
@@ -148,8 +149,21 @@
   .nav__link.is-active::after { left: 0; right: auto; top: 10px; bottom: 10px; width: 3px; height: auto; }
   .nav__link .icon { display: none; }
 
-  /* Sub-links are always shown, indented */
+  /* Projects / About: the name opens the page, the arrow folds the sub-links open */
+  .nav__item.has-dropdown { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .nav__expand {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--white); color: var(--navy);
+    cursor: pointer;
+  }
+  .nav__expand .icon { transition: transform .25s; }
+  .is-expanded > .nav__expand { background: var(--cloud); color: var(--blue); }
+  .is-expanded > .nav__expand .icon { transform: rotate(180deg); }
   .nav__dropdown {
+    grid-column: 1 / -1;
+    display: none;
     position: static;
     opacity: 1; visibility: visible; transform: none;
     padding: 0 0 6px 14px;
@@ -157,6 +171,7 @@
     box-shadow: none;
     min-width: 0;
   }
+  .has-dropdown.is-expanded .nav__dropdown { display: block; animation: menu-in .2s ease; }
   .nav__sublink { border-left: 2px solid var(--line); border-radius: 0; color: var(--text-soft); }
   .nav__cta { display: inline-flex; margin-top: 16px; min-height: 54px; }
 }

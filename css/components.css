@@ -529,7 +529,15 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
   .lightbox { padding: 16px; }
 }
 @media (max-width: 600px) {
-  .carousel__slide { aspect-ratio: 4 / 5; }
+  /* Phones: the whole photo shows (3:2), with the caption underneath instead of on top */
+  .carousel__slide { aspect-ratio: auto; display: flex; flex-direction: column; background: var(--navy-deep); }
+  .carousel__slide img,
+  .carousel__slide video { height: auto; aspect-ratio: 3 / 2; flex: none; }
+  .carousel__slide::after { display: none; }
+  .carousel__caption { position: static; padding: 18px 20px 24px; gap: 8px; }
+  .carousel__slide.is-playing .carousel__caption { opacity: 1; visibility: visible; }
+  .carousel__caption h3 { font-size: 22px; }
+  .carousel__play { top: 0; margin-top: calc(33.333% - 38px); translate: -50% 0; }
   .carousel__arrow { display: none; }        /* swipe on phones */
   .carousel__dot { width: 7px; height: 7px; }
   .carousel__dot.is-active { width: 22px; }

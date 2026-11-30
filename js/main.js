@@ -4,7 +4,7 @@
    the page, its block simply does nothing.
 
       1. Header (height, shadow on scroll)
-      2. Mobile menu and dropdowns
+      2. Mobile menu and dropdowns (sub-links fold open on phones)
       3. Scroll-in animation (.reveal)
       4. Photo slots (img[data-slot])
       5. Logo strips (auto-scroll + drag)
@@ -66,6 +66,28 @@
     // Close it if the screen is widened back to desktop size
     window.addEventListener('resize', function () { if (window.innerWidth > 1180) closeMenu(); });
   }
+
+  // In the mobile menu, Projects and About open and close their sub-links.
+  // A small arrow button is added beside each one (the name still opens the page).
+  document.querySelectorAll('.nav .has-dropdown').forEach(function (item, n) {
+    var link = item.querySelector('.nav__link');
+    var list = item.querySelector('.nav__dropdown');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav__expand';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Show ' + link.textContent.trim() + ' links');
+    list.id = list.id || 'nav-sub-' + n;
+    btn.setAttribute('aria-controls', list.id);
+    btn.innerHTML = '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    link.insertAdjacentElement('afterend', btn);
+    btn.addEventListener('click', function () {
+      var open = !item.classList.contains('is-expanded');
+      item.classList.toggle('is-expanded', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', (open ? 'Hide ' : 'Show ') + link.textContent.trim() + ' links');
+    });
+  });
 
 
   /* -------------------------------------------------------------------
