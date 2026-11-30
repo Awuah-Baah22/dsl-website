@@ -248,7 +248,9 @@
        GALLERY
        Sliding carousel (js/pages/projects.js).
        To add a photo: copy one <figure class="carousel__slide"> block and
-       change the img src/alt and the caption text.
+       change the img src/alt and the caption text. Photos fill the frame;
+       for a tall photo add style="--focus: 50% 40%" to the img to choose
+       which part stays in view (second number: 0% top, 100% bottom).
        To add a video: copy the carousel__slide--video block; set the video
        src and poster (a still image shown before it plays).
        ================================================================ -->
@@ -289,7 +291,7 @@
             </figcaption>
           </figure>
           <figure class="carousel__slide">
-            <img src="images/site/g-drainage.jpg" alt="Drainage works" loading="lazy">
+            <img src="images/site/g-drainage.jpg" style="--focus: 50% 55%" alt="Drainage works" loading="lazy">
             <figcaption class="carousel__caption">
               <span class="carousel__cat">Civil works</span>
               <h3>Drainage works</h3>
@@ -361,7 +363,7 @@
             </figcaption>
           </figure>
           <figure class="carousel__slide">
-            <img src="images/site/g-material-handling.jpg" alt="Material handling" loading="lazy">
+            <img src="images/site/g-material-handling.jpg" style="--focus: 50% 30%" alt="Material handling" loading="lazy">
             <figcaption class="carousel__caption">
               <span class="carousel__cat">Support services</span>
               <h3>Material handling</h3>
