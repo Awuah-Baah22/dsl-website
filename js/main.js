@@ -124,7 +124,8 @@
      - Moves by itself (slowly).
      - Keeps moving at the same pace when the mouse is over it.
      - Visitors can drag with the mouse or swipe with a finger, back
-       and forth. When they let go, it carries on by itself.
+       and forth. Dragging is smoothed; when they let go it glides on,
+       slows down naturally and eases back into its normal pace.
      - data-direction="right" makes a strip move the other way.
      The list of logos is copied once so it can loop without a gap.
      ------------------------------------------------------------------- */
@@ -150,54 +151,74 @@
       watchLogo(copy);
     });
 
-    var speed = 0.5 * (strip.dataset.direction === 'right' ? -1 : 1); // pixels per frame
-    var pos = 0;                 // exact position (scrollLeft only keeps whole pixels)
-    var paused = false;          // true while the visitor is dragging or touching
-    var dragging = false, startX = 0, startPos = 0, resumeTimer = null;
+    var speed = 0.5 * (strip.dataset.direction === 'right' ? -1 : 1); // normal pace, pixels per frame
+    var FOLLOW = 0.35;      // while dragging, how quickly the strip catches up with the mouse (0 to 1)
+    var FRICTION = 0.94;    // after letting go, how quickly the throw slows down (closer to 1 = longer glide)
+    var EASE_BACK = 0.04;   // how gently it returns to the normal pace
+
+    // pos is the strip's exact position and is never wrapped, so smoothing and
+    // gliding work across the loop point; only what is drawn is wrapped.
+    var pos = 0, target = 0, velocity = 0, pace = speed;
+    var mode = 'auto';      // 'auto' | 'drag' | 'glide' | 'touch'
+    var startX = 0, startPos = 0, samples = [], touchTimer = null;
 
     function half() { return track.scrollWidth / 2; }
 
-    // Keep the position inside one copy of the list, so it never runs out
-    function wrap() {
+    // Draw the position: whole pixels through scrollLeft, and the leftover
+    // fraction through a tiny shift of the track, so movement is perfectly even.
+    function draw() {
       var h = half();
       if (h <= 0) return;
-      if (pos >= h) pos -= h;
-      if (pos < 0) pos += h;
+      var x = ((pos % h) + h) % h;
+      var whole = Math.floor(x);
+      strip.scrollLeft = whole;
+      track.style.transform = 'translateX(' + (whole - x) + 'px)';
     }
 
     function tick() {
-      if (!paused && !reduceMotion) {
-        pos += speed;
-        wrap();
-        strip.scrollLeft = pos;
+      if (mode === 'drag') {
+        pos += (target - pos) * FOLLOW;
+      } else if (mode === 'glide') {
+        pos += velocity;
+        velocity *= FRICTION;
+        // Once the throw has slowed to about the normal pace, hand over smoothly
+        if (Math.abs(velocity) <= Math.abs(speed) || reduceMotion) { mode = 'auto'; pace = reduceMotion ? 0 : velocity; }
+      } else if (mode === 'auto' && !reduceMotion) {
+        pace += (speed - pace) * EASE_BACK;
+        pos += pace;
       }
+      if (mode !== 'touch') draw();
       requestAnimationFrame(tick);
     }
     if (speed < 0) pos = half() / 2;
     requestAnimationFrame(tick);
 
-    function pause() { paused = true; clearTimeout(resumeTimer); }
-    function resumeSoon() { clearTimeout(resumeTimer); resumeTimer = setTimeout(function () { paused = false; }, 1200); }
-
     // Mouse / pen dragging
     strip.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'touch') return; // touch uses native swipe below
-      dragging = true; pause();
-      startX = e.clientX; startPos = pos;
+      mode = 'drag';
+      startX = e.clientX; startPos = target = pos;
+      samples = [{ x: e.clientX, t: e.timeStamp }];
       strip.classList.add('is-dragging');
       strip.setPointerCapture(e.pointerId);
     });
     strip.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      pos = startPos - (e.clientX - startX);
-      wrap();
-      strip.scrollLeft = pos;
+      if (mode !== 'drag') return;
+      target = startPos - (e.clientX - startX);       // drawn on the next frame, not here
+      samples.push({ x: e.clientX, t: e.timeStamp });
+      if (samples.length > 6) samples.shift();         // keep only the last moments of the drag
     });
     function endDrag() {
-      if (!dragging) return;
-      dragging = false;
+      if (mode !== 'drag') return;
       strip.classList.remove('is-dragging');
-      resumeSoon();
+      // Throw speed from the last ~100 ms of movement, in pixels per frame
+      var last = samples[samples.length - 1], first = samples[0];
+      for (var i = samples.length - 1; i >= 0; i--) { if (last.t - samples[i].t > 100) break; first = samples[i]; }
+      var ms = last.t - first.t;
+      velocity = ms > 0 ? -(last.x - first.x) / ms * 16.7 : 0;
+      velocity = Math.max(-40, Math.min(40, velocity)); // no wild flings
+      pos = target;
+      mode = 'glide';
     }
     strip.addEventListener('pointerup', endDrag);
     strip.addEventListener('pointercancel', endDrag);
@@ -206,11 +227,21 @@
     // Leaving the strip mid-drag ends the drag.
     strip.addEventListener('mouseleave', endDrag);
 
-    // Touch: let the phone scroll natively, then pick up from where it stopped
-    strip.addEventListener('touchstart', pause, { passive: true });
-    strip.addEventListener('touchend', resumeSoon, { passive: true });
+    // Touch: the phone scrolls natively (with its own glide); when it settles,
+    // the strip picks up from there and eases back to its normal pace.
+    function settleSoon() {
+      clearTimeout(touchTimer);
+      touchTimer = setTimeout(function () { mode = 'auto'; pace = 0; }, 200);
+    }
+    strip.addEventListener('touchstart', function () {
+      mode = 'touch'; clearTimeout(touchTimer);
+      track.style.transform = '';                     // native scrolling takes over
+    }, { passive: true });
+    strip.addEventListener('touchend', settleSoon, { passive: true });
     strip.addEventListener('scroll', function () {
-      if (paused && !dragging) { pos = strip.scrollLeft; wrap(); if (pos !== strip.scrollLeft) strip.scrollLeft = pos; }
+      if (mode !== 'touch') return;                   // our own drawing also fires scroll events
+      pos = strip.scrollLeft;
+      settleSoon();
     }, { passive: true });
 
     // Stop images being dragged out as files
