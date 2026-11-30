@@ -148,15 +148,6 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
 .eng-card__media { position: relative; height: 250px; overflow: hidden; }
 .eng-card:hover img[data-slot] { transform: scale(1.06); }
 .eng-card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 22, 38, 0) 55%, rgba(11, 22, 38, .55) 100%); }
-.eng-card__label {
-  position: absolute; left: 24px; bottom: 20px; z-index: 2;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .95);
-  font: 600 12px/1 var(--font-body);
-  letter-spacing: .12em; text-transform: uppercase;
-  color: var(--navy);
-}
 .eng-card__body { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; }
 .eng-card h3 { font-size: 24px; line-height: 1.25; }
 .eng-card p { flex: 1; font-size: 16.5px; line-height: 1.7; color: var(--text-soft); }
