@@ -31,13 +31,6 @@
   function videoOf(slide) { return slide.querySelector('video'); }
   function isPlaying(slide) { return slide.classList.contains('is-playing'); }
 
-  /* ---- each slide's photo also fills its background (blurred, see CSS) ---- */
-  slides.forEach(function (slide) {
-    var media = slide.querySelector('img') || slide.querySelector('video');
-    var src = media.tagName === 'VIDEO' ? media.poster : media.src;   // full addresses, so CSS finds them
-    if (src) slide.style.setProperty('--photo', 'url("' + src + '")');
-  });
-
   /* ---- dots (one per slide) ---- */
   var dots = slides.map(function (slide, i) {
     var dot = document.createElement('button');

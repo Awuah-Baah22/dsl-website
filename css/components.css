@@ -440,15 +440,11 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
   user-select: none;
 }
 .carousel__slide--video { cursor: pointer; }
-/* The whole photo is always shown (contain). A blurred, darkened copy of the
-   same photo (--photo, set by projects.js) fills the space around it. */
-.carousel__slide::before {
-  content: ""; position: absolute; inset: -40px; z-index: 0;
-  background: var(--photo, none) center / cover no-repeat;
-  filter: blur(26px) brightness(.55);
-}
 .carousel__slide img,
-.carousel__slide video { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; -webkit-user-drag: none; }
+.carousel__slide video { position: relative; z-index: 1; width: 100%; height: 100%; display: block; -webkit-user-drag: none;
+  object-fit: cover;                    /* every photo fills the frame */
+  object-position: var(--focus, center); /* tall photos: style="--focus: 50% 55%" keeps the people in view */
+}
 .carousel__slide::after {               /* dark fade behind the caption */
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(180deg, rgba(11, 22, 38, .3) 0%, rgba(11, 22, 38, 0) 22%, rgba(11, 22, 38, 0) 48%, rgba(11, 22, 38, .86) 100%);
