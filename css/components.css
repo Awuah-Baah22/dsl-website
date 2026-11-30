@@ -20,7 +20,7 @@
 /* ---------------------------------------------------------------------
    1. LOGO STRIP
    Scrolls by itself; visitors can also drag / swipe it back and forth.
-   When they let go, it carries on scrolling (js/main.js, "Logo strips").
+   When they let go, it glides on and eases back to its pace (js/main.js, "Logo strips").
    - A logo shows when its image file exists, otherwise the name shows.
    - All logos share one height; set it with --logo-h.
    - Add data-direction="right" to make a strip move the other way.
@@ -38,7 +38,7 @@
    follows the logo's own shape, so nothing is stretched. Logo files should have
    no empty margins around them, otherwise they look smaller than the rest. */
 .logo-strip { --logo-h: 64px; }
-.logo-strip__track { display: flex; align-items: center; gap: 64px; width: max-content; padding: 12px 0; }
+.logo-strip__track { display: flex; align-items: center; gap: 64px; width: max-content; padding: 12px 0; will-change: transform; }   /* js shifts it by sub-pixels for smooth motion */
 .logo-strip__item {
   flex: 0 0 auto;
   min-width: 140px;                    /* room for the company name when the logo is missing */
