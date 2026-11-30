@@ -295,8 +295,6 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
 /* ---------------------------------------------------------------------
    6. TAGS
    --------------------------------------------------------------------- */
-.tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tag { padding: 8px 12px; border-radius: 8px; background: var(--line); color: var(--navy); font: 600 13.5px/1.2 var(--font-body); }
 
 
 /* ---------------------------------------------------------------------
