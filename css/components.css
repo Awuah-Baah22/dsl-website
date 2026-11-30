@@ -406,55 +406,54 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
 /* ---------------------------------------------------------------------
    10. GALLERY CAROUSEL AND LIGHTBOX (Projects)
    --------------------------------------------------------------------- */
-/* Carousel: the active slide sits in the middle, its neighbours peek
-   in at the sides. js/pages/projects.js moves the track. */
-.carousel { display: flex; flex-direction: column; gap: 22px; --slide-w: 72%; --gap: 24px; }
-.carousel__viewport { position: relative; overflow: hidden; padding: 6px 0 14px; outline: none; }
-.carousel__viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 26px; }
+/* Carousel: one frame; the photos slide through it one after another.
+   js/pages/projects.js moves the track. */
+.carousel { display: flex; flex-direction: column; gap: 20px; }
+.carousel__viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--navy-deep);
+  box-shadow: 0 30px 70px rgba(25, 42, 61, .25);
+  outline: none;
+}
+.carousel__viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 .carousel__track {
-  display: flex; gap: var(--gap);
-  transition: transform .7s cubic-bezier(.22, .61, .36, 1);
+  display: flex;
+  transition: transform .8s cubic-bezier(.22, .61, .36, 1);
   will-change: transform;
   touch-action: pan-y;               /* let the page scroll up/down; sideways swipes move the carousel */
 }
 .carousel.is-dragging .carousel__track { transition: none; }
 .carousel__slide {
   position: relative;
-  flex: 0 0 var(--slide-w);
+  flex: 0 0 100%;
   aspect-ratio: 16 / 9;
   margin: 0;
-  border-radius: 24px;
   overflow: hidden;
-  background: var(--navy-deep);
-  box-shadow: 0 24px 60px rgba(25, 42, 61, .22);
-  cursor: pointer;
-  opacity: .45;
-  transform: scale(.9);
-  transition: opacity .6s, transform .6s;
   user-select: none;
 }
-.carousel__slide.is-active { opacity: 1; transform: none; cursor: default; }
-.carousel__slide--video.is-active { cursor: pointer; }
+.carousel__slide--video { cursor: pointer; }
 .carousel__slide img,
 .carousel__slide video { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
 .carousel__slide video { background: #000; }
 .carousel__slide::after {               /* dark fade behind the caption */
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11, 22, 38, 0) 45%, rgba(11, 22, 38, .85) 100%);
+  background: linear-gradient(180deg, rgba(11, 22, 38, .3) 0%, rgba(11, 22, 38, 0) 22%, rgba(11, 22, 38, 0) 48%, rgba(11, 22, 38, .86) 100%);
   transition: opacity .4s;
 }
 .carousel__caption {
-  position: absolute; left: 40px; right: 40px; bottom: 34px; z-index: 1;
+  position: absolute; left: 44px; right: 160px; bottom: 40px; z-index: 1;
   display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
   color: var(--white);
-  opacity: 0; translate: 0 12px;
-  transition: opacity .5s .15s, translate .5s .15s;
+  opacity: 0; translate: 0 14px;
+  transition: opacity .6s .35s, translate .6s .35s;   /* rises in once the slide has arrived */
   pointer-events: none;
 }
 .carousel__slide.is-active .carousel__caption { opacity: 1; translate: 0 0; }
 .carousel__cat { padding: 8px 14px; border-radius: 999px; background: var(--orange); color: var(--navy); font: 700 12px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
-.carousel__caption h3 { color: var(--white); font-size: 36px; line-height: 1.1; }
-.carousel__caption p { font-size: 17px; color: #D5DEE6; max-width: 620px; }
+.carousel__caption h3 { color: var(--white); font-size: 38px; line-height: 1.1; }
+.carousel__caption p { font-size: 17px; color: #D5DEE6; max-width: 640px; }
 
 /* Video slide: big play button; while playing the caption and fade step aside */
 .carousel__play {
@@ -472,7 +471,7 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
 .carousel__slide.is-playing .carousel__caption,
 .carousel__slide.is-playing::after { opacity: 0; visibility: hidden; }
 
-/* Arrows sit over the dimmed neighbours; Expand sits on the active slide */
+/* Arrows, Expand and the timer bar sit inside the frame */
 .carousel__arrow, .carousel__expand {
   position: absolute; z-index: 3;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -485,9 +484,11 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
 }
 .carousel__arrow { top: 50%; translate: 0 -50%; width: 58px; height: 58px; border-radius: 50%; }
 .carousel__arrow:hover { background: var(--orange); border-color: var(--orange); color: var(--navy); }
-.carousel__arrow--prev { left: calc((100% - var(--slide-w)) / 2 - 29px); }
-.carousel__arrow--next { right: calc((100% - var(--slide-w)) / 2 - 29px); }
-.carousel__expand { top: 26px; right: calc((100% - var(--slide-w)) / 2 + 20px); padding: 11px 16px; border-radius: 999px; font: 600 14px/1 var(--font-body); }
+.carousel__arrow--prev { left: 24px; }
+.carousel__arrow--next { right: 24px; }
+.carousel__expand { top: 24px; right: 24px; padding: 11px 16px; border-radius: 999px; font: 600 14px/1 var(--font-body); }
+.carousel__timer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 4px; background: rgba(255, 255, 255, .15); }
+.carousel__timer span { display: block; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
 .carousel__expand:hover { background: var(--white); color: var(--navy); }
 
 /* Dots and counter */
@@ -496,7 +497,7 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
 .carousel__dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: #C3CDD8; cursor: pointer; transition: width .3s, background-color .3s; }
 .carousel__dot:hover { background: var(--navy); }
 .carousel__dot.is-active { width: 30px; background: var(--orange); }
-.carousel__count { position: absolute; right: calc((100% - var(--slide-w)) / 2); font: 700 16px/1 var(--font-head); color: var(--navy); letter-spacing: .06em; }
+.carousel__count { position: absolute; right: 4px; font: 700 16px/1 var(--font-head); color: var(--navy); letter-spacing: .06em; }
 .carousel__count em { font-style: normal; color: var(--text-soft); }
 
 /* Anything marked hidden stays hidden, whatever its display style */
@@ -515,20 +516,19 @@ a:hover .link-arrow .icon { transform: translateX(4px); }
 .lightbox__next { right: 20px; top: 50%; translate: 0 -50%; }
 
 @media (max-width: 820px) {
-  .carousel { --slide-w: 84%; --gap: 14px; }
-  .carousel__slide { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .carousel__viewport { border-radius: 18px; }
+  .carousel__slide { aspect-ratio: 4 / 3; }
   .carousel__caption { left: 22px; right: 22px; bottom: 22px; gap: 8px; }
   .carousel__caption h3 { font-size: 24px; }
   .carousel__caption p { font-size: 15px; }
   .carousel__arrow { width: 44px; height: 44px; }
-  .carousel__arrow--prev { left: 6px; } .carousel__arrow--next { right: 6px; }
-  .carousel__expand { top: 18px; padding: 9px 12px; font-size: 13px; }
+  .carousel__arrow--prev { left: 12px; } .carousel__arrow--next { right: 12px; }
+  .carousel__expand { top: 14px; right: 14px; padding: 9px 12px; font-size: 13px; }
   .carousel__play { width: 76px; height: 76px; }
   .carousel__count { display: none; }
   .lightbox { padding: 16px; }
 }
 @media (max-width: 600px) {
-  .carousel { --slide-w: 88%; --gap: 10px; }
   .carousel__slide { aspect-ratio: 4 / 5; }
   .carousel__arrow { display: none; }        /* swipe on phones */
   .carousel__dot { width: 7px; height: 7px; }

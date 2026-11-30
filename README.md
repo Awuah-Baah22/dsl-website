@@ -1,80 +1,159 @@
-# Dos Santos Limited website
+# Dos Santos Limited (DSL) website
 
-Plain HTML, CSS and JavaScript. No build step, no framework.
-Open the folder in VS Code and run **Live Server** on `index.html`.
+The public website for Dos Santos Limited: services, Siemens solutions, projects,
+company story, ESG and contact.
+
+- **Live site:** https://dsl-website-89c.pages.dev
+- **Built with:** plain HTML, CSS and JavaScript. No framework, no build step,
+  no packages to install.
+- **Hosting:** Cloudflare Pages, connected to this GitHub repository.
+
+
+## Run it on your computer
+
+1. Open the folder in VS Code.
+2. Right-click `index.html` and choose **Open with Live Server**.
+
+Any simple web server works too, for example `python3 -m http.server`.
+Opening the files straight from disk mostly works, but the video and the
+contact form behave best through a server.
+
+
+## How updates go live
+
+Cloudflare Pages publishes the `main` branch automatically.
+
+| Branch | What happens |
+|---|---|
+| `main` | Every push goes live on the site within about a minute. |
+| Any other branch | Cloudflare builds a **preview** at `https://<branch-name>.dsl-website-89c.pages.dev`, without touching the live site. |
+
+The safe way to make a change:
+
+1. Create a branch from `main` and make the change there.
+2. Check the branch preview link on a computer and on a phone.
+3. Merge the branch into `main` to put it live.
+
+The free Cloudflare plan allows 500 builds a month, so group small changes
+together rather than pushing each one on its own.
+
 
 ## Folder structure
 
 ```
-site/
-├── index.html          Home
-├── services.html       Services
-├── siemens.html        Siemens
-├── projects.html       Projects (ENI, portfolio, gallery, network)
-├── about.html          About (story, mission/vision, values, policies)
-├── esg.html            ESG
-├── contact.html        Contact form + maps
-├── thank-you.html      Shown after the form is sent
-├── 404.html            "Page not found"
-│
-├── css/
-│   ├── base.css        Colours, fonts, buttons, sections, photo slots, scroll animation
-│   ├── layout.css      Header, menu, footer
-│   ├── components.css  Reusable blocks (logo strip, cards, testimonials, gallery, form ...)
-│   └── pages.css       Sections that belong to one page
-│
-├── js/
-│   ├── main.js         Every page: menu, scroll animation, photo slots, logo strips, counters, form
-│   └── pages/
-│       ├── home.js     Hero slideshow
-│       ├── services.js Support slider + fumigation tap on phones
-│       ├── projects.js Gallery viewer + full screen
-│       └── about.js    Core values waves
-│
-├── images/             Photos and logos (see IMAGE-SLOTS.txt)
-│   └── illustrations/  Drawings used until your photos are added
-├── policies/           Policy PDFs (quality-policy.pdf, ...)
-├── IMAGE-SLOTS.txt     Every photo/logo/PDF the site expects, page by page
-├── netlify.toml        Netlify settings
-└── robots.txt
+index.html          Home
+services.html       Services
+siemens.html        Siemens LV, MV and process automation products
+projects.html       Projects: ENI Ghana track record, client portfolio, gallery, client network
+about.html          About: story, locations, mission and vision, values, policies
+esg.html            Environmental, social and governance
+contact.html        Contact form, office details and maps
+thank-you.html      Shown after the contact form is sent
+404.html            "Page not found"
+
+css/
+  base.css          Colours, fonts, buttons, section spacing, photo slots, scroll-in animation
+  layout.css        Header, menus and footer
+  components.css    Shared blocks: logo strips, cards, accordion, gallery carousel, lightbox, form
+  pages.css         Sections that belong to a single page
+
+js/
+  main.js           Runs on every page: header, mobile menu, scroll-in animation, photo slots,
+                    moving logo strips, Siemens product rows, back-to-top button, contact form
+  pages/
+    home.js         Home hero slideshow
+    services.js     Support services slider and the maintenance photo carousel
+    projects.js     Gallery carousel (photos and video) and the full-screen photo viewer
+    about.js        Core values animation
+
+images/
+  site/             Hero photos, gallery photos, logo files, video poster
+  site-video.mp4    The "Pipeline repairs" video in the gallery
+  clients/          Client and partner logos
+  projects/         ENI project photos and portfolio logos
+  services/         Service photos
+  siemens/          Siemens product images
+  illustrations/    Drawings shown where a photo has not been supplied
+
+policies/           Policy PDFs linked from the About page
+sitemap.xml, robots.txt   For search engines
+IMAGE-SLOTS.txt     The original photo checklist from the first build
+                    (some file names have changed since)
 ```
+
+The header (menu) and footer are copied into every page. A change to either
+must be made on all 9 pages.
+
 
 ## How to change things
 
 | I want to ... | Where |
 |---|---|
-| Change a colour or font | `css/base.css`, section 1 (TOKENS) |
-| Change a menu link | The `<header>` block at the top of **every** page |
-| Change footer details | The `<footer>` block at the bottom of **every** page |
-| Add a hero photo (Home) | `index.html`, copy one `<img class="home-hero__slide">` line |
-| Add a photo anywhere | Put the file at the path in the `<img data-slot src="...">` tag |
-| Add a client logo | Copy one `logo-strip__item` (moving strips) or `client-card` (portfolio) |
-| Link a Siemens product | `siemens.html`, change `href="#"` on that `product-card` |
-| Change "View the product range" | `siemens.html`, the comment `PRODUCT RANGE LINK` |
-| Add a gallery photo | `projects.html`, copy one `gallery__thumb` button |
-| Add a policy PDF | Put it in `policies/` with the name used in `about.html` |
+| Change wording | The page's `.html` file. Keep the surrounding tags as they are. |
+| Change a colour or font | `css/base.css`, section 1 (tokens) |
+| Change a menu link | The `<header>` at the top of every page |
+| Change footer details | The `<footer>` at the bottom of every page |
+| Add a Home hero photo | `index.html`: copy one `<img class="home-hero__slide">` line and change `src` |
+| Add a gallery photo | `projects.html`, Gallery section: copy one `<figure class="carousel__slide">` block, then change the image and caption |
+| Add a gallery video | Copy the `carousel__slide--video` block. Set the video `src` and a `poster` (a still shown before it plays). |
+| Change gallery timing | `js/pages/projects.js`: `DELAY` (now 5000 = 5 seconds per slide) |
+| Add a client logo | Moving strip: copy one `logo-strip__item`. Portfolio grid: copy one `client-card`. |
+| Link a Siemens product | `siemens.html`: replace `href="#"` on that product's "View details" link |
+| Replace a policy PDF | Put the new file in `policies/` with the same name |
+
+Dots, counters and slide numbers are built by the scripts, so adding or
+removing a slide needs no JavaScript change.
+
+
+## Photos and logos
+
+- Export photos as JPG, about 1600 px wide, under about 400 KB.
+- Crop off camera date stamps and watermarks before adding a photo.
+- Trim empty space around logos, so every logo shows at the same height.
+- Use lowercase file names with hyphens (`pipeline-works.jpg`). Spaces work
+  but are easy to mistype.
+- Missing files never show as broken images. A photo slot
+  (`<img data-slot ...>`) shows a neat placeholder, and a missing logo shows
+  the company name instead.
+
 
 ## Useful classes
 
-- `reveal` - add to anything to make it fade up when scrolled to.
-- `img data-slot` - a photo slot. Missing file = placeholder, never a broken image.
-- `data-fallback="file.svg"` on a slot - shows that drawing until the photo exists.
-- `section`, `section--cloud`, `section--dark` - section spacing and backgrounds.
-- `btn btn--primary | btn--outline | btn--orange | btn--ghost | btn--white` - buttons.
+- `reveal`: fades the element up when it scrolls into view.
+- `img data-slot`: a photo slot (see above). Add `data-fallback="file.svg"`
+  to show a drawing until the photo exists.
+- `section`, `section--cloud`, `section--dark`: section spacing and backgrounds.
+- `btn` with `btn--primary`, `btn--outline`, `btn--orange`, `btn--ghost` or
+  `btn--white`: buttons.
 
-## Contact form (Netlify)
 
-The form already has `data-netlify="true"`. After the site is live:
-Netlify > your site > **Forms** > `contact` shows every message.
-Turn on email notifications in **Forms > Form notifications**.
-On Live Server the form only checks the fields (Netlify is not there yet).
+## Contact form: needs attention before relying on it
 
-## Going live on Netlify
+The form checks every field and has a "Book a meeting" option. It then sends
+the message using **Netlify Forms** (the site was first set up for Netlify).
+The site now runs on **Cloudflare Pages**, which does not provide Netlify Forms,
+so messages are most likely not being delivered. Visitors would see "Sorry,
+the message could not be sent".
 
-1. Netlify > **Add new site** > **Deploy manually**.
-2. Drag this whole `site` folder onto the page.
-3. Later updates: drag the folder again (or connect GitHub).
+Before the form is promoted, it needs a new way to send. Two common options:
 
-## Planned later (not built yet)
+- A form service such as Formspree or Web3Forms. This is a small change in
+  `js/main.js` (section 8) and `contact.html`.
+- A Cloudflare Pages Function that emails each message using an email service.
 
-- Siemens product prices and online payment (needs a payment provider such as Paystack and a small backend).
+Until then, visitors can use the phone numbers and email addresses on the
+Contact page and in the footer.
+
+`netlify.toml` is left over from the Netlify setup and does nothing on
+Cloudflare.
+
+
+## Still to do
+
+- Siemens "View details" links still point to `#`.
+- Six logos are still missing: Hyper City, Layher, Sparrows, Westbridge,
+  Savoir-Faire Energy and CypherCrescent. Their names show until the files are added.
+- The Home page "Selected projects" cards still have placeholder text.
+- Contact form delivery (see above).
+- Later: Siemens product prices and online payment. This needs a payment
+  provider (for example Paystack) and a small backend.

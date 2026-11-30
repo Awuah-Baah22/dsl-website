@@ -1,8 +1,8 @@
 /* =====================================================================
    PROJECTS.JS  -  Projects page only
-      1. Gallery carousel: the active slide sits in the middle with its
-         neighbours peeking in. Moves on its own every few seconds,
-         with arrows, dots, keyboard arrows and swipe / drag.
+      1. Gallery carousel: one frame, the slides move through it every
+         5 seconds (orange timer bar), looping round without rewinding.
+         Arrows, dots, keyboard arrows and swipe / drag.
          Tapping the video slide plays the video.
       2. Full screen lightbox for photos
    The slides are the <figure class="carousel__slide"> blocks in
@@ -14,13 +14,14 @@
   var carousel = document.querySelector('.carousel');
   if (!carousel) return;
 
-  var DELAY = 6000;   // time per slide (ms)
+  var DELAY = 5000;   // time per slide (ms)
   var viewport = carousel.querySelector('.carousel__viewport');
   var track    = carousel.querySelector('.carousel__track');
   var slides   = Array.prototype.slice.call(track.querySelectorAll('.carousel__slide'));
   var dotsBox  = carousel.querySelector('.carousel__dots');
   var count    = carousel.querySelector('.carousel__count');
   var expand   = carousel.querySelector('.carousel__expand');
+  var timerBar = carousel.querySelector('.carousel__timer span');
   var reduce   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var current = 0, autoTimer = null;
@@ -41,10 +42,23 @@
     return dot;
   });
 
-  /* ---- move the track so slide i sits in the middle ---- */
+  /* ---- seamless loop: a copy of the last slide goes before the first and
+          a copy of the first after the last. Moving past either end slides
+          onto the copy, then jumps (invisibly) to the real slide. ---- */
+  var headCopy = slides[slides.length - 1].cloneNode(true);
+  var tailCopy = slides[0].cloneNode(true);
+  [headCopy, tailCopy].forEach(function (c) {
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('video').forEach(function (v) { v.removeAttribute('src'); v.preload = 'none'; });
+  });
+  track.insertBefore(headCopy, slides[0]);
+  track.appendChild(tailCopy);
+
+  /* ---- position of slide i (-1 = head copy, slides.length = tail copy) ---- */
   function offsetFor(i) {
-    var s = slides[i];
-    return s.offsetLeft - (viewport.clientWidth - s.offsetWidth) / 2;
+    if (i < 0) return headCopy.offsetLeft;
+    if (i >= slides.length) return tailCopy.offsetLeft;
+    return slides[i].offsetLeft;
   }
   function place(x, animate) {
     if (!animate) carousel.classList.add('is-dragging');      // jump without the slide animation
@@ -52,7 +66,13 @@
     if (!animate) { void track.offsetWidth; carousel.classList.remove('is-dragging'); }
   }
 
+  var jumpTimer = null;
   function go(i, animate) {
+    if (jumpTimer) {                                          // still on a copy from the last move:
+      clearTimeout(jumpTimer); jumpTimer = null;              // hop to the real slide first
+      place(offsetFor(current), false);
+    }
+    var target = i;                                           // may be -1 or slides.length (a copy)
     current = (i + slides.length) % slides.length;
     slides.forEach(function (s, n) {
       var active = n === current;
@@ -65,15 +85,27 @@
       d.setAttribute('aria-current', n === current ? 'true' : 'false');
     });
     count.innerHTML = pad(current + 1) + ' <em>/ ' + pad(slides.length) + '</em>';
+    headCopy.classList.toggle('is-active', current === slides.length - 1);
+    tailCopy.classList.toggle('is-active', current === 0);
     expand.hidden = !!videoOf(slides[current]);                // full screen is for photos
-    place(offsetFor(current), animate !== false);
+
+    animate = animate !== false && !reduce;
+    place(offsetFor(target), animate);
+    if (target !== current) {                                 // landed on a copy: hop to the real slide
+      jumpTimer = setTimeout(function () { jumpTimer = null; place(offsetFor(current), false); }, animate ? 820 : 0);
+    }
     restartTimer();
   }
 
   /* ---- moves on its own, but not while hovered, off screen, playing a video or in full screen ---- */
   function restartTimer() {
     clearTimeout(autoTimer);
+    timerBar.style.transition = 'none';
+    timerBar.style.transform = 'scaleX(0)';
     if (reduce || hovering || !onScreen || lightboxOpen || isPlaying(slides[current])) return;
+    void timerBar.offsetWidth;
+    timerBar.style.transition = 'transform ' + DELAY + 'ms linear';
+    timerBar.style.transform = 'scaleX(1)';
     autoTimer = setTimeout(function () { go(current + 1); }, DELAY);
   }
   viewport.addEventListener('mouseenter', function () { hovering = true; restartTimer(); });
@@ -106,14 +138,14 @@
     v.addEventListener('ended', function () { stopVideo(slide); v.currentTime = 0; restartTimer(); });
   });
 
-  /* ---- tapping a slide: a side slide comes to the middle; a video plays ---- */
+  /* ---- tapping the video slide plays it ---- */
   var dragged = false;
-  slides.forEach(function (slide, i) {
+  slides.forEach(function (slide) {
+    if (!videoOf(slide)) return;
     slide.addEventListener('click', function () {
       if (dragged) return;                                    // it was a swipe, not a tap
       if (isPlaying(slide)) return;                           // the video's own controls handle it
-      if (i !== current) go(i);
-      if (videoOf(slide)) playVideo(slide);
+      playVideo(slide);
     });
   });
 
@@ -148,7 +180,7 @@
     startX = null;
     carousel.classList.remove('is-dragging');
     if (!dragged) return;
-    var step = Math.abs(dx) > viewport.clientWidth * 0.12 ? (dx < 0 ? 1 : -1) : 0;
+    var step = Math.abs(dx) > viewport.clientWidth * 0.15 ? (dx < 0 ? 1 : -1) : 0;
     go(current + step);
     setTimeout(function () { dragged = false; }, 0);          // let the click after a swipe be ignored
   }
