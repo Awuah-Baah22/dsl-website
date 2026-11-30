@@ -8,7 +8,9 @@
      data-cat      small orange label
      data-title    heading
      data-caption  line under the heading
-     data-video    (optional) a video file -> shows a play button
+     data-video    (optional) a video file -> shows a play button.
+                   A video tile marked "hidden" only appears once its
+                   file has been uploaded.
    ===================================================================== */
 (function () {
   'use strict';
@@ -27,7 +29,10 @@
   var video  = stage.querySelector('.gallery__video');
   var play   = stage.querySelector('.gallery__play-big');
   var note   = stage.querySelector('.gallery__note');
-  var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('.gallery__thumb'));
+  var allThumbs = Array.prototype.slice.call(gallery.querySelectorAll('.gallery__thumb'));
+  var thumbs = [];
+  function collectThumbs() { thumbs = allThumbs.filter(function (b) { return !b.hidden; }); }
+  collectThumbs();
   var strip  = gallery.querySelector('.gallery__thumbs');
 
   var current = 0, autoTimer = null, paused = false;
@@ -93,7 +98,21 @@
   video.addEventListener('ended', function () { stopVideo(); restartTimer(); });
 
   /* ---- controls ---- */
-  thumbs.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  allThumbs.forEach(function (b) { b.addEventListener('click', function () { show(thumbs.indexOf(b)); }); });
+
+  // Show a hidden video tile only when its video file exists on the server
+  allThumbs.forEach(function (b) {
+    if (!b.hidden || !b.dataset.video || !window.fetch) return;
+    fetch(b.dataset.video, { method: 'HEAD' }).then(function (res) {
+      var type = res.headers.get('content-type') || '';
+      if (!res.ok || type.indexOf('video') !== 0) return;
+      var active = thumbs[current];
+      b.hidden = false;
+      collectThumbs();
+      current = thumbs.indexOf(active);
+      count.innerHTML = pad(current + 1) + ' <em>/ ' + pad(thumbs.length) + '</em>';
+    }).catch(function () {});
+  });
   gallery.querySelector('[data-gallery="prev"]').addEventListener('click', function () { show(current - 1); });
   gallery.querySelector('[data-gallery="next"]').addEventListener('click', function () { show(current + 1); });
 
