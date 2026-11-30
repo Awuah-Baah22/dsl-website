@@ -298,7 +298,7 @@
   /* -------------------------------------------------------------------
      8. CONTACT FORM
      - Checks the required fields before sending.
-     - "Book an appointment" shows the date / time / office fields.
+     - "Book a meeting" shows the date / time / office fields.
        Links ending in ?book open the form with these fields already showing.
      - Sends to Netlify Forms. When opened locally (Live Server), it
        shows a message instead, because Netlify only works once live.
@@ -320,9 +320,9 @@
   function setBooking(on) {
     extra.hidden = !on;
     bookBtn.setAttribute('aria-expanded', String(on));
-    bookBtn.textContent = on ? 'Just send a message' : 'Book an appointment';
+    bookBtn.textContent = on ? 'Just send a message' : 'Book a meeting';
     typeInput.value = on ? 'Appointment' : 'Message';
-    sendBtn.textContent = on ? 'Request appointment' : 'Send message';
+    sendBtn.textContent = on ? 'Request appointment' : 'Send enquiry';
   }
 
   if (bookBtn && extra) {
