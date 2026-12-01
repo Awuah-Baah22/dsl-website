@@ -320,11 +320,21 @@
   /* -------------------------------------------------------------------
      8. CONTACT FORM
      - Checks the required fields before sending.
-     - "Book a meeting" shows the date / time / office fields.
-       Links ending in ?book open the form with these fields already showing.
-     - Sends to Netlify Forms. When opened locally (Live Server), it
-       shows a message instead, because Netlify only works once live.
+     - "Book a meeting" shows the date / time / location fields.
+       Links ending in ?book open the form with these fields showing.
+     - Sends through Web3Forms (https://web3forms.com):
+         * the email subject is the "Service required" option chosen
+         * "Office" picks the inbox (one Web3Forms access key per inbox)
+         * replies go straight to the visitor's email address
      ------------------------------------------------------------------- */
+  // Access keys from web3forms.com. Each key belongs to one inbox.
+  // They are meant to be public, so keeping them here is fine.
+  var INBOX_KEYS = {
+    ghana:      'PASTE-KEY-FOR-sales@pmdgl.com',
+    mozambique: 'PASTE-KEY-FOR-g.a.dossantos@pmdgl.com'
+  };
+  var SEND_URL = 'https://api.web3forms.com/submit';
+
   var form = document.querySelector('#contact-form');
   if (!form) return;
 
@@ -382,22 +392,53 @@
       return;
     }
 
-    // 2) Not on Netlify yet (local preview) -> explain instead of failing
-    var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
-    if (isLocal) {
-      showMessage('Form looks good. It will send for real once the site is live on Netlify.', true);
+    // 2) Spam trap filled in (only bots see it): pretend it worked, send nothing
+    if (form.querySelector('[name="company_website"]').value) {
+      window.location.href = form.getAttribute('action');
       return;
     }
 
-    // 3) Send to Netlify, then go to the thank-you page
+    var f = form.elements;   // the form's fields by name
+    var key = INBOX_KEYS[f.contact_office.value];
+    if (!key || key.indexOf('PASTE-KEY') === 0) {
+      showMessage('The form is not connected to an inbox yet. Please call or email us instead.', false);
+      return;
+    }
+
+    // 3) Build the email. Field names become the labels in the email.
+    var booking = typeInput.value === 'Appointment';
+    var data = {
+      access_key: key,
+      subject: f.service.value,
+      from_name: 'Dos Santos website',
+      replyto: f.email.value,
+      'Name': f.name.value,
+      'Email': f.email.value,
+      'Phone': f.phone.value || '-',
+      'Company': f.company.value || '-',
+      'Office': f.contact_office.options[f.contact_office.selectedIndex].text,
+      'Service required': f.service.value,
+      'Request': booking ? 'Meeting request' : 'Message',
+      'Message': f.message.value
+    };
+    if (booking) {
+      data['Preferred date'] = f.preferred_date.value || 'Any date';
+      data['Preferred time'] = f.preferred_time.value || 'Any time';
+      data['Meeting location'] = f.office.value;
+    }
+
+    // 4) Send, then go to the thank-you page
     sendBtn.disabled = true;
-    fetch('/', {
+    showMessage('Sending…', true);
+    fetch(SEND_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(form)).toString()
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
     }).then(function (res) {
-      if (!res.ok) throw new Error(res.status);
-      window.location.href = form.getAttribute('action') || 'thank-you.html';
+      return res.json().then(function (json) {
+        if (!res.ok || !json.success) throw new Error(json.message || res.status);
+        window.location.href = form.getAttribute('action');
+      });
     }).catch(function () {
       sendBtn.disabled = false;
       showMessage('Sorry, the message could not be sent. Please call or email us instead.', false);

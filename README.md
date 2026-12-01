@@ -127,26 +127,26 @@ removing a slide needs no JavaScript change.
   `btn--white`: buttons.
 
 
-## Contact form: needs attention before relying on it
+## Contact form
 
-The form checks every field and has a "Book a meeting" option. It then sends
-the message using **Netlify Forms** (the site was first set up for Netlify).
-The site now runs on **Cloudflare Pages**, which does not provide Netlify Forms,
-so messages are most likely not being delivered. Visitors would see "Sorry,
-the message could not be sent".
+The form is sent by **Web3Forms** (https://web3forms.com), straight from the
+visitor's browser. The code is in `js/main.js`, section 8.
 
-Before the form is promoted, it needs a new way to send. Two common options:
+- **Subject:** the email subject is the "Service required" option the
+  visitor picked, for example "Siemens LV/MV products and supply".
+- **Inbox:** the "Office" field decides where it goes. Ghana office goes to
+  sales@pmdgl.com, and Mozambique office goes to g.a.dossantos@pmdgl.com.
+- **Replying:** pressing Reply in the email answers the visitor directly.
+- **Meeting requests** also include the preferred date, time and location.
 
-- A form service such as Formspree or Web3Forms. This is a small change in
-  `js/main.js` (section 8) and `contact.html`.
-- A Cloudflare Pages Function that emails each message using an email service.
+Each inbox needs its own Web3Forms **access key**. To get one, enter the
+email address on web3forms.com and the key arrives in that inbox. Paste the
+keys into `INBOX_KEYS` at the top of section 8 in `js/main.js`. The keys are
+designed to be public. Until the keys are added, the form tells visitors to
+call or email instead.
 
-Until then, visitors can use the phone numbers and email addresses on the
-Contact page and in the footer.
-
-`netlify.toml` is left over from the Netlify setup and does nothing on
-Cloudflare.
-
+To change the subjects, edit the options in the "Service required" list in
+`contact.html`. The subject follows the option text.
 
 ## Still to do
 
@@ -154,6 +154,6 @@ Cloudflare.
 - Six logos are still missing: Hyper City, Layher, Sparrows, Westbridge,
   Savoir-Faire Energy and CypherCrescent. Their names show until the files are added.
 - The Home page "Selected projects" cards still have placeholder text.
-- Contact form delivery (see above).
+- Add the two Web3Forms access keys (see Contact form).
 - Later: Siemens product prices and online payment. This needs a payment
   provider (for example Paystack) and a small backend.

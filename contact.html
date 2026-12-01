@@ -94,17 +94,16 @@
 
 
   <!-- ================================================================
-       CONTACT FORM (Netlify Forms)
-       - Netlify finds this form by data-netlify="true" and name="contact".
-       - "Book an appointment" shows the extra date / time / office fields.
+       CONTACT FORM (sent by Web3Forms, see js/main.js section 8)
+       - The email subject is the "Service required" option chosen.
+       - "Office" decides the inbox: Ghana -> sales@pmdgl.com,
+         Mozambique -> g.a.dossantos@pmdgl.com.
+       - "Book a meeting" shows the extra date / time / location fields.
        - Links to contact.html?book#form open it with those fields showing.
-       - Submissions appear in Netlify: Site > Forms > contact.
        ================================================================ -->
   <section class="section section--cloud" id="form">
     <div class="container contact-layout">
-      <form class="form reveal" id="contact-form" name="contact" method="POST" action="thank-you.html"
-            data-netlify="true" netlify-honeypot="company_website" novalidate>
-        <input type="hidden" name="form-name" value="contact">
+      <form class="form reveal" id="contact-form" name="contact" method="POST" action="thank-you.html" novalidate>
         <input type="hidden" name="request_type" value="Message">
         <!-- Spam trap: people never see this field, bots fill it in -->
         <p class="honeypot" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
@@ -118,6 +117,13 @@
         <div class="form__row">
           <div class="field"><label for="f-phone">Phone</label><input class="input" id="f-phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel"></div>
           <div class="field"><label for="f-company">Company</label><input class="input" id="f-company" name="company" type="text" placeholder="Company or organisation" autocomplete="organization"></div>
+        </div>
+        <div class="field">
+          <label for="f-office-contact">Office</label>
+          <select class="input" id="f-office-contact" name="contact_office" required>
+            <option value="ghana">Ghana office (Accra)</option>
+            <option value="mozambique">Mozambique office (Maputo)</option>
+          </select>
         </div>
         <div class="field">
           <label for="f-service">Service required</label>
