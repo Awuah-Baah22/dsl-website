@@ -133,6 +133,7 @@ removing a slide needs no JavaScript change.
 The form checks every field and has a "Book a meeting" option. Messages are
 sent by **Web3Forms** (https://web3forms.com) and emailed to the inbox linked
 to the access key in `contact.html` (`data-access-key` on the `<form>`).
+Enquiries currently go to g.a.dossantos@pmdgl.com.
 
 - No key yet: the form tells visitors to call or email instead.
 - On a local preview the form only checks the fields; it does not send.
@@ -158,6 +159,5 @@ to the access key in `contact.html` (`data-access-key` on the `<form>`).
 - Six logos are still missing: Hyper City, Layher, Sparrows, Westbridge,
   Savoir-Faire Energy and CypherCrescent. Their names show until the files are added.
 - The Home page "Selected projects" cards still have placeholder text.
-- Add the Web3Forms access key to `contact.html` (see "Contact form").
 - Later: Siemens product prices and online payment. This needs a payment
   provider (for example Paystack) and a small backend.
