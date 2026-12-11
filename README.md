@@ -3,7 +3,7 @@
 The public website for Dos Santos Limited: services, Siemens solutions, projects,
 company story, ESG and contact.
 
-- **Live site:** https://dsl-website-89c.pages.dev
+- **Live site:** https://www.dossantoslimited.org (Cloudflare address: https://dsl-website-1y7.pages.dev)
 - **Built with:** plain HTML, CSS and JavaScript. No framework, no build step,
   no packages to install.
 - **Hosting:** Cloudflare Pages, connected to this GitHub repository.
@@ -26,7 +26,7 @@ Cloudflare Pages publishes the `main` branch automatically.
 | Branch | What happens |
 |---|---|
 | `main` | Every push goes live on the site within about a minute. |
-| Any other branch | Cloudflare builds a **preview** at `https://<branch-name>.dsl-website-89c.pages.dev`, without touching the live site. |
+| Any other branch | Cloudflare builds a **preview** at `https://<branch-name>.dsl-website-1y7.pages.dev`, without touching the live site. |
 
 The safe way to make a change:
 
