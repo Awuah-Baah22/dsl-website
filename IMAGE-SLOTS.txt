@@ -104,11 +104,6 @@ siemens.html
 projects.html
 -------------
   [x] images/g-eni-team.jpg
-  [ ] images/projects/eni-office-construction.jpg
-  [ ] images/projects/eni-chemical-berm.jpg
-  [ ] images/projects/eni-loadbank.jpg
-  [ ] images/projects/eni-containerized-room.jpg
-  [ ] images/projects/eni-motor-controller.jpg
   [ ] images/clients/golden-towers.png
   [ ] images/clients/rotana-hotels.png
   [ ] images/clients/anglogold-ashanti.png

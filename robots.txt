@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Change this to the live address once the site is on its domain
-Sitemap: https://dossantoslimited.org/sitemap.xml
+Sitemap: https://www.dossantoslimited.org/sitemap.xml
