@@ -3,13 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dos Santos Limited</title>
+  <title>Contact Us | Dos Santos Limited, Accra and Maputo</title>
   <meta name="description" content="Contact Dos Santos Limited in Accra, Ghana or Maputo, Mozambique. Send a message or book an appointment with our team.">
+  <link rel="canonical" href="https://www.dossantoslimited.org/contact">
 
   <!-- Social sharing preview (WhatsApp, LinkedIn, Facebook) -->
-  <meta property="og:title" content="Contact Us | Dos Santos Limited">
+  <meta property="og:title" content="Contact Us | Dos Santos Limited, Accra and Maputo">
   <meta property="og:description" content="Contact Dos Santos Limited in Accra, Ghana or Maputo, Mozambique. Send a message or book an appointment with our team.">
-  <meta property="og:image" content="images/site/logo.png">
+  <meta property="og:image" content="https://www.dossantoslimited.org/images/site/share-image.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.dossantoslimited.org/contact">
+  <meta property="og:site_name" content="Dos Santos Limited">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact Us | Dos Santos Limited, Accra and Maputo">
+  <meta name="twitter:description" content="Contact Dos Santos Limited in Accra, Ghana or Maputo, Mozambique. Send a message or book an appointment with our team.">
+  <meta name="twitter:image" content="https://www.dossantoslimited.org/images/site/share-image.jpg">
   <meta name="theme-color" content="#192A3D">
   <link rel="icon" href="images/site/logo-light.png">
 
@@ -26,6 +36,44 @@
 
   <!-- Lets the CSS know JavaScript is on (used by the scroll animations) -->
   <script>document.documentElement.classList.add('js');</script>
+  <!-- Company details for search engines (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.dossantoslimited.org/contact#webpage",
+        "url": "https://www.dossantoslimited.org/contact",
+        "name": "Contact Us | Dos Santos Limited, Accra and Maputo",
+        "description": "Contact Dos Santos Limited in Accra, Ghana or Maputo, Mozambique. Send a message or book an appointment with our team.",
+        "isPartOf": {
+          "@id": "https://www.dossantoslimited.org/#website"
+        },
+        "about": {
+          "@id": "https://www.dossantoslimited.org/#organization"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dossantoslimited.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Contact Us",
+              "item": "https://www.dossantoslimited.org/contact"
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="page-contact">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -76,7 +124,12 @@
        HERO
        ================================================================ -->
   <section class="page-hero">
-    <div class="container page-hero__inner">
+    <!-- Photo: West Bollsta drilling rig in harbour, by Maria Lupan on Unsplash (free Unsplash licence) -->
+    <div class="page-hero__bg" aria-hidden="true">
+      <img src="images/site/contact-hero-rig.jpg" alt="" width="1920" height="1387" fetchpriority="high">
+    </div>
+    <div class="page-hero__shade" aria-hidden="true"></div>
+    <div class="container page-hero__inner page-hero__inner--single">
       <div class="page-hero__text reveal">
         <span class="eyebrow eyebrow--orange eyebrow--line">Contact DSL</span>
         <h1>Let’s discuss your project</h1>
@@ -86,25 +139,24 @@
           <a class="btn btn--ghost" href="#maps">Our locations</a>
         </div>
       </div>
-      <div class="page-hero__art reveal" aria-hidden="true">
-        <img src="images/illustrations/contact-hero.svg" alt="">
-      </div>
     </div>
   </section>
 
 
   <!-- ================================================================
-       CONTACT FORM (Netlify Forms)
-       - Netlify finds this form by data-netlify="true" and name="contact".
+       CONTACT FORM (sent by Web3Forms, https://web3forms.com)
+       - Messages are emailed to the inbox linked to the access key below.
+         To change the inbox, create a new key at web3forms.com for that
+         email address and paste it into data-access-key.
        - "Book an appointment" shows the extra date / time / office fields.
        - Links to contact.html?book#form open it with those fields showing.
-       - Submissions appear in Netlify: Site > Forms > contact.
        ================================================================ -->
   <section class="section section--cloud" id="form">
     <div class="container contact-layout">
       <form class="form reveal" id="contact-form" name="contact" method="POST" action="thank-you.html"
-            data-netlify="true" netlify-honeypot="company_website" novalidate>
-        <input type="hidden" name="form-name" value="contact">
+            data-access-key="" novalidate>
+        <input type="hidden" name="subject" value="New enquiry from the Dos Santos Limited website">
+        <input type="hidden" name="from_name" value="Dos Santos Limited website">
         <input type="hidden" name="request_type" value="Message">
         <!-- Spam trap: people never see this field, bots fill it in -->
         <p class="honeypot" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
@@ -157,24 +209,6 @@
           <button class="btn btn--outline" type="button" data-book-toggle aria-controls="appointment-fields" aria-expanded="false">Book a meeting</button>
         </div>
       </form>
-
-      <!-- Direct contact details -->
-      <aside class="contact-aside">
-        <div class="contact-info reveal">
-          <h3>Ghana office</h3>
-          <a href="tel:+233545166063"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg> +233 54 516 6063</a>
-          <p><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0112 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> No. 58 Nii Nortei Nyanchi Street, Airport West, Accra, Ghana</p>
-        </div>
-        <div class="contact-info reveal">
-          <h3>Mozambique office</h3>
-          <a href="tel:+258840694502"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg> +258 84 069 4502</a>
-          <p><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0112 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Avenida 24 de Julho, No. 882, 7º Andar,<br>Polana-Cimento B, Maputo, Moçambique</p>
-        </div>
-        <div class="contact-info reveal">
-          <h3>Office hours</h3>
-          <p><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Monday–Friday, 8:00–17:00</p>
-        </div>
-      </aside>
     </div>
   </section>
 

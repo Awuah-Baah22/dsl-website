@@ -128,7 +128,7 @@
 
 /* ---- 2b. Trusted by (logo strip heading) ---- */
 .trusted { padding: 72px 0 32px; }
-.trusted__title { text-align: center; margin-bottom: 28px; font: 600 14px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.trusted__title { text-align: center; margin-bottom: 28px; font: 600 14px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: #5E6D7B; }
 
 /* ---- 2c. How we work ---- */
 .how-we-work__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
@@ -327,7 +327,7 @@
 
 /* "How we support you" on white */
 .support-section { background: var(--white); }
-.support-section .eyebrow { color: var(--siemens-teal); }
+.support-section .eyebrow { color: #007C7C; } /* darker Siemens teal: 5:1 on white */
 
 
 /* =====================================================================
@@ -349,6 +349,12 @@
 .work-card__body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; }
 .work-card h3 { font-size: 21px; }
 .work-card p { flex: 1; font-size: 15.5px; line-height: 1.65; color: var(--text-soft); }
+/* ENI cards without photos */
+.work-card--text { position: relative; }
+.work-card--text::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--orange), var(--blue)); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.work-card--text:hover::before { transform: scaleX(1); }
+.work-card__top { display: flex; align-items: flex-start; justify-content: space-between; padding: 28px 24px 0; }
+.work-card__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(150deg, var(--navy) 0%, var(--navy-deep) 100%); color: var(--orange-light); }
 .work-card--more { justify-content: space-between; padding: 32px 28px; background: linear-gradient(150deg, var(--navy) 0%, var(--navy-deep) 100%); border-color: transparent; color: #C9D4E0; }
 .work-card--more h3 { color: var(--white); font-size: 24px; margin: 12px 0; }
 .work-card--more p { color: #C9D4E0; }
@@ -369,6 +375,7 @@
 /* ---- 6a. Our story ---- */
 .story { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
 .story__text { display: flex; flex-direction: column; gap: 20px; }
+.story .eyebrow--orange, .purpose .eyebrow--orange { color: var(--orange-text); }
 .story__text h2 { font-size: 50px; line-height: 1.08; letter-spacing: -.02em; }
 .story__text h2 span { color: var(--blue); }
 .story__lead { padding-left: 22px; border-left: 4px solid var(--orange); font-size: 21px; line-height: 1.6; font-weight: 500; color: var(--navy); }
@@ -539,14 +546,7 @@
 /* =====================================================================
    8. CONTACT
    ===================================================================== */
-.contact-layout { display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: start; }
-.contact-aside { display: flex; flex-direction: column; gap: 16px; }
-.contact-info { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: var(--radius); background: var(--navy); color: #C9D4E0; }
-.contact-info h3 { color: var(--white); font-size: 20px; }
-.contact-info a, .contact-info p { display: flex; gap: 10px; align-items: flex-start; color: #C9D4E0; text-decoration: none; font-size: 15px; line-height: 1.55; }
-.contact-info a:hover { color: var(--white); }
-.contact-info .icon { flex: none; color: var(--orange); margin-top: 2px; }
-@media (max-width: 1024px) { .contact-layout { grid-template-columns: 1fr; } }
+.contact-layout { max-width: 860px; } /* form only: office details are in the footer */
 
 
 /* =====================================================================

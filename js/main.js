@@ -10,7 +10,7 @@
       5. Logo strips (auto-scroll + drag)
       6. Drag-to-scroll rows (Siemens products)
       7. Back to top button and footer year
-      8. Contact form (validation, appointment fields, Netlify)
+      8. Contact form (validation, appointment fields, Web3Forms)
    ===================================================================== */
 (function () {
   'use strict';
@@ -322,8 +322,9 @@
      - Checks the required fields before sending.
      - "Book a meeting" shows the date / time / office fields.
        Links ending in ?book open the form with these fields already showing.
-     - Sends to Netlify Forms. When opened locally (Live Server), it
-       shows a message instead, because Netlify only works once live.
+     - Sends to Web3Forms (key in contact.html, data-access-key), then
+       opens the thank-you page. On a local preview it only checks the
+       fields, so testing does not send real emails.
      ------------------------------------------------------------------- */
   var form = document.querySelector('#contact-form');
   if (!form) return;
@@ -382,21 +383,34 @@
       return;
     }
 
-    // 2) Not on Netlify yet (local preview) -> explain instead of failing
+    // 2) Spam trap filled in -> a bot, so quietly stop
+    var trap = form.querySelector('[name="company_website"]');
+    if (trap && trap.value) return;
+
+    // 3) No key yet, or a local preview -> explain instead of sending
+    var key = form.getAttribute('data-access-key');
+    if (!key) {
+      showMessage('Online enquiries are not switched on yet. Please call or email us using the details on this page.', false);
+      return;
+    }
     var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
     if (isLocal) {
-      showMessage('Form looks good. It will send for real once the site is live on Netlify.', true);
+      showMessage('Form looks good. It sends for real on the live site.', true);
       return;
     }
 
-    // 3) Send to Netlify, then go to the thank-you page
+    // 4) Send to Web3Forms, then go to the thank-you page
+    var data = {};
+    new FormData(form).forEach(function (value, name) { if (name !== 'company_website') data[name] = value; });
+    data.access_key = key;
+    data.replyto = data.email;
     sendBtn.disabled = true;
-    fetch('/', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(form)).toString()
-    }).then(function (res) {
-      if (!res.ok) throw new Error(res.status);
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) { return res.json(); }).then(function (json) {
+      if (!json.success) throw new Error(json.message);
       window.location.href = form.getAttribute('action') || 'thank-you.html';
     }).catch(function () {
       sendBtn.disabled = false;

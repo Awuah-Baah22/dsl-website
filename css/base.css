@@ -24,6 +24,7 @@
   --blue-dark: #0F46C2;
   --orange: #E8801A;
   --orange-light: #F39A3F;
+  --orange-text: #B35A0A;    /* orange for small text on white: 4.8:1 contrast */
 
   /* Neutrals */
   --text: #33475B;

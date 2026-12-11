@@ -77,6 +77,7 @@ images/
 
 policies/           Policy PDFs linked from the About page
 sitemap.xml, robots.txt   For search engines
+_headers                  Security and caching settings for Cloudflare Pages
 IMAGE-SLOTS.txt     The original photo checklist from the first build
                     (some file names have changed since)
 ```
@@ -127,33 +128,36 @@ removing a slide needs no JavaScript change.
   `btn--white`: buttons.
 
 
-## Contact form: needs attention before relying on it
+## Contact form
 
-The form checks every field and has a "Book a meeting" option. It then sends
-the message using **Netlify Forms** (the site was first set up for Netlify).
-The site now runs on **Cloudflare Pages**, which does not provide Netlify Forms,
-so messages are most likely not being delivered. Visitors would see "Sorry,
-the message could not be sent".
+The form checks every field and has a "Book a meeting" option. Messages are
+sent by **Web3Forms** (https://web3forms.com) and emailed to the inbox linked
+to the access key in `contact.html` (`data-access-key` on the `<form>`).
 
-Before the form is promoted, it needs a new way to send. Two common options:
+- No key yet: the form tells visitors to call or email instead.
+- On a local preview the form only checks the fields; it does not send.
+- To change the inbox, create a new key at web3forms.com for that address
+  and replace the key in `contact.html`.
 
-- A form service such as Formspree or Web3Forms. This is a small change in
-  `js/main.js` (section 8) and `contact.html`.
-- A Cloudflare Pages Function that emails each message using an email service.
+## Search engines and site settings
 
-Until then, visitors can use the phone numbers and email addresses on the
-Contact page and in the footer.
-
-`netlify.toml` is left over from the Netlify setup and does nothing on
-Cloudflare.
+- **Main address:** `https://www.dossantoslimited.org`. Every page has a
+  canonical tag pointing there, and `sitemap.xml` and `robots.txt` use it too.
+- **Page titles and previews:** each page has its own `<title>`, description,
+  and social preview tags (the preview photo is `images/site/share-image.jpg`).
+- **Company details for Google:** the `application/ld+json` block at the end of
+  each page's `<head>`. Update it if the address, phone or email changes.
+- **`_headers`:** security settings and caching for Cloudflare Pages. It also
+  keeps the `pages.dev` address out of Google. If you add a script or embed from
+  another website, add that site to the `Content-Security-Policy` line, or the
+  browser will block it.
 
 
 ## Still to do
 
-- Siemens "View details" links still point to `#`.
 - Six logos are still missing: Hyper City, Layher, Sparrows, Westbridge,
   Savoir-Faire Energy and CypherCrescent. Their names show until the files are added.
 - The Home page "Selected projects" cards still have placeholder text.
-- Contact form delivery (see above).
+- Add the Web3Forms access key to `contact.html` (see "Contact form").
 - Later: Siemens product prices and online payment. This needs a payment
   provider (for example Paystack) and a small backend.
